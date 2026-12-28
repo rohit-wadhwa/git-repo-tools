@@ -1,0 +1,13 @@
+{
+  "name": "git-repo-tools",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/dom.test.cjs",
+    "test:browser": "node tests/browser-test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "playwright": "1.62.1"
+  }
+}

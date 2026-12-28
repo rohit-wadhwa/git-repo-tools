@@ -133,6 +133,12 @@
   </div>
 
   <div class="option-group">
+    <h3>Repository workflow</h3>
+    <div class="option"><input type="checkbox" id="showWorkspace" checked><label for="showWorkspace">Repo actions &amp; copy shortcuts</label></div>
+    <div class="option"><input type="checkbox" id="showAI" checked><label for="showAI">AI context tools</label></div>
+    <p>External tools are available only for verified public repositories. Private and unknown repositories retain GitHub-native actions and local copy tools.</p>
+  </div>
+  <div class="option-group">
     <h3>IDE Options</h3>
     <div class="option">
       <input type="checkbox" id="showVSCode" checked>
@@ -152,25 +158,28 @@
     </div>
     <div class="option">
       <input type="checkbox" id="showGitpod" checked>
-      <label for="showGitpod">Gitpod</label>
+      <label for="showGitpod">Ona (formerly Gitpod)</label>
     </div>
+    <div class="option"><input type="checkbox" id="showCodespaces"><label for="showCodespaces">GitHub Codespaces</label></div>
+    <div class="option"><input type="checkbox" id="showGithub1s"><label for="showGithub1s">GitHub1s (read only)</label></div>
     <button class="reset-button" id="resetButton">Reset to Defaults</button>
   </div>
 
   <div class="option-group">
     <h3>Support</h3>
     <div class="option">
-      <a href="https://buymeacoffee.com/rohit.wadhwa" target="_blank" class="coffee-button">
-        <img src="https://cdn.buymeacoffee.com/buttons/bmc-new-btn-logo.svg" alt="Buy me a coffee">
+      <a href="https://buymeacoffee.com/rohit.wadhwa" target="_blank" rel="noopener noreferrer" class="coffee-button">
+
         Buy me a coffee
       </a>
     </div>
   </div>
 
   <div class="footer">
-    Changes are saved automatically
+    Changes are saved automatically. <span id="settingsStatus" role="status"></span>
   </div>
 
+  <script src="repo-tools.js"></script>
   <script src="popup.js"></script>
 </body>
 </html> 

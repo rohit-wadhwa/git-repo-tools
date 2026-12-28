@@ -22,7 +22,7 @@ SOFTWARE.
 
 # Privacy Policy
 
-This extension does not collect, store, or transmit any personal data. All settings are stored locally in your browser using Chrome's storage API.
+See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for current source-version data handling, preferences, and user-initiated third-party navigation.
 
 # Terms of Service
 
