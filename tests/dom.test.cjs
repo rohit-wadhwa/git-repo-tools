@@ -14,6 +14,7 @@ function setup(html,url) {
   w.chrome={storage:{sync:{get:(defaults,cb)=>cb({...defaults,...current}),set:(value,cb)=>{current=value;cb();listener?.({},'sync')}},onChanged:{addListener:cb=>listener=cb}},runtime:{}};
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{copied=t}}});
   w.eval(source('repo-tools.js'));
+  w.eval(source('tool-catalog.js'));
   w.eval(source('content.js'));
   return {dom,w,setSettings:s=>{current=s;listener({},'sync')},get copied(){return copied}};
 }
@@ -34,7 +35,7 @@ test('toolbar, destination, local copy, settings, SPA navigation and privacy', a
     w.document.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
     assert.equal(btn('Repo ▾').getAttribute('aria-expanded'),'false');
     x.setSettings({categories:{showDeepWiki:false}});await tick();
-    assert(!d.querySelector('a[href^="https://deepwiki.com"]'));
+    assert(!d.querySelector('.gitrepotools-toolbar > a[href^="https://deepwiki.com"]'));
     w.history.pushState({},'','/owner/private');
     d.querySelector('[name=octolytics-dimension-repository_nwo]').content='owner/private';
     d.querySelector('[name=octolytics-dimension-repository_public]').content='false';
@@ -73,4 +74,22 @@ test('popup settings save, reset, and all shared defaults have controls',()=>{
   w.document.getElementById('resetButton').click();assert.equal(saved.ideOptions.showCodespaces,true);
   assert.equal(c.checked,true);
  }finally{w.close()}
+});
+
+test('All tools works with search, counts, and fail-closed visibility',async()=>{
+ const x=setup(fixture(),'https://github.com/owner/repo');const {w}=x,d=w.document;
+ try {
+ await tick();
+ const b=[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith('All tools'));
+ assert.match(b.textContent,/60/);b.click();
+ const q=d.querySelector('.gitrepotools-search');
+ q.value='wiki';q.dispatchEvent(new w.Event('input'));
+ assert(d.querySelector('.gitrepotools-catalog-results').textContent.includes('Google Code Wiki'));
+ assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('Netlify setup'));
+ q.value='zzzzz';q.dispatchEvent(new w.Event('input'));assert.match(d.querySelector('.gitrepotools-catalog-results').textContent,/No matches/);
+ w.history.pushState({},'','/owner/private');d.querySelector('[name=octolytics-dimension-repository_nwo]').content='owner/private';d.querySelector('[name=octolytics-dimension-repository_public]').content='false';await tick();
+ const b2=[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith('All tools'));assert.match(b2.textContent,/32/);b2.click();
+ assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('GitPodcast'));
+ assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('Vercel setup'));
+ } finally {x.dom.window.close()}
 });

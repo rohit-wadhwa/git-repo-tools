@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "GitRepoTools",
   "short_name": "GitRepoTools",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Privacy-aware GitHub repository shortcuts, AI context, web IDEs and developer workflows.",
   "author": "Rohit Wadhwa",
   "homepage_url": "https://github.com/rohit-wadhwa/git-repo-tools",
@@ -28,6 +28,7 @@
       ],
       "js": [
         "repo-tools.js",
+        "tool-catalog.js",
         "content.js"
       ],
       "css": [

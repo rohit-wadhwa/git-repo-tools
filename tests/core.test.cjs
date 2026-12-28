@@ -33,3 +33,21 @@ test('settings migrate and honor disabled options', () => {
   const options = tools.groups(pub,s).flatMap(g=>g.entries);
   assert(!options.some(x=>x.label==='GitDiagram' || x.label.includes('Ona')));
 });
+
+const catalog = require('../tool-catalog.js');
+test('all public catalog routes are unique, resolved and HTTPS',()=>{
+ const all=catalog.catalog(pub);
+ assert.equal(all.length,60);
+ assert.equal(new Set(all.map(x=>x.label)).size,60);
+ assert.equal(all.filter(x=>x.external).length,28);
+ for(const entry of all){assert(!/\{(repo|url|encodedUrl|encodedRepo)\}/.test(entry.url||entry.copy));if(entry.url)assert.equal(new URL(entry.url).protocol,'https:');if(entry.external)assert(entry.source);}
+ assert(catalog.search(all,'google wiki').some(x=>x.label==='Google Code Wiki'));
+ assert.equal(catalog.search(all,'zz-not-a-tool').length,0);
+});
+test('catalog public-only destinations never appear on private or unknown repos',()=>{
+ for(const v of ['false',undefined]){
+  const repo=tools.repository('https://github.com/owner/private','owner/private',v);
+  const all=catalog.catalog(repo);assert.equal(all.length,32);assert(!all.some(x=>x.external));
+  assert(!all.some(x=>x.url?.includes('gitmcp')||x.copy?.includes('gitmcp')));
+ }
+});

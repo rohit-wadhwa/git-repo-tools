@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   const defaults = {
-    categories: { showDeepWiki: true, showDiagram: true, showGitingest: true, showIDE: true, showWorkspace: true, showAI: true },
+    categories: { showDeepWiki: true, showDiagram: true, showGitingest: true, showIDE: true, showWorkspace: true, showAI: true, showCatalog: true },
     ideOptions: { showVSCode: true, showGithubDev: true, showCodeSandbox: true, showStackBlitz: true, showGitpod: true, showCodespaces: true, showGithub1s: false }
   };
   function settings(value = {}) {
@@ -40,7 +40,7 @@
         if (i.showVSCode) entries.push(link('VS Code Web', 'https://vscode.dev/github/' + n, true));
         if (i.showCodeSandbox) entries.push(link('CodeSandbox', 'https://codesandbox.io/s/github/' + n, true));
         if (i.showStackBlitz) entries.push(link('StackBlitz', 'https://stackblitz.com/github/' + n, true));
-        if (i.showGitpod) entries.push(link('Ona (formerly Gitpod)', 'https://gitpod.io/#' + u, true));
+        if (i.showGitpod) entries.push(link('Ona (formerly Gitpod)', 'https://app.ona.com/#' + u, true));
         if (i.showGithub1s) entries.push(link('GitHub1s (read only)', 'https://github1s.com/' + n, true));
       }
       add('IDE', entries);

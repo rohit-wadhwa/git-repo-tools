@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const api = globalThis.GitRepoTools;
+  const catalogApi = globalThis.GitRepoToolsCatalog;
   let current = api.settings(), scheduled = false, menu = null, timer = null;
   const selector = '[data-gitrepotools-container]';
   const statusName = 'gitrepotools-status';
@@ -36,7 +37,8 @@
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
       a.referrerPolicy = 'no-referrer';
-      if (entry.external) a.title = 'External service: opens with the public repository identifier. Its own privacy policy applies.';
+      if (entry.external) a.title = 'External service: opens with the public repository identifier. Its own privacy policy applies. ' + (entry.warning || '');
+      if (entry.category?.startsWith('Deploy setup')) a.addEventListener('click', e => { if (!window.confirm('Open deployment setup? Review repository trust, account, resources and costs before approving any deployment.')) e.preventDefault(); });
       return a;
     }
     const b = element('button', css, entry.label);
@@ -91,6 +93,42 @@
       wrap.append(b, panel);
       row.append(wrap);
     }
+    if (current.categories.showCatalog && catalogApi) {
+      const entries = catalogApi.catalog(repo);
+      const wrap = element('div', 'gitrepotools-menu-wrap');
+      const b = element('button', 'gitrepotools-btn gitrepotools-catalog-button', 'All tools (' + entries.length + ') ▾');
+      b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      const panel = element('div', 'gitrepotools-menu gitrepotools-catalog');
+      panel.hidden = true;
+      const q = element('input','gitrepotools-search');
+      q.type='search'; q.placeholder='Search tools, e.g. wiki, deploy, security'; q.setAttribute('aria-label','Search repository tools');
+      const count=element('div','gitrepotools-catalog-count');
+      count.setAttribute('aria-live','polite');
+      const results=element('div','gitrepotools-catalog-results');
+      function filter() {
+        const matches=catalogApi.search(entries,q.value);
+        count.textContent=matches.length+' of '+entries.length+' tools';
+        results.replaceChildren();
+        const categories=new Map();
+        for(const entry of matches) {
+          if(!categories.has(entry.category)) {
+            const section=element('section','gitrepotools-catalog-section');
+            section.append(element('h3','gitrepotools-group-label',entry.category));
+            categories.set(entry.category,section); results.append(section);
+          }
+          const item=action(entry,'gitrepotools-menu-item gitrepotools-catalog-option');
+          item.append(element('span','gitrepotools-description',entry.description + (entry.warning ? ' · '+entry.warning : '')));
+          categories.get(entry.category).append(item);
+        }
+        if(!matches.length)results.append(element('p','gitrepotools-description','No matches. Try another search.'));
+      }
+      q.addEventListener('input',filter);
+      b.addEventListener('click',()=>{
+        const wasOpen=menu?.button===b;dismiss();
+        if(!wasOpen){q.value='';filter();panel.hidden=false;b.setAttribute('aria-expanded','true');menu={button:b,panel};q.focus();}
+      });
+      panel.append(q,count,results);wrap.append(b,panel);row.append(wrap);filter();
+    }
     const live = element('span', statusName);
     live.setAttribute('role', 'status');
     live.setAttribute('aria-live', 'polite');
@@ -105,7 +143,7 @@
     const parent = document.querySelector('ul.repo-header-actions, ul.pagehead-actions') ||
       document.querySelector('#repository-container-header, #repo-content-pjax-container');
     const groups = api.groups(repo, current);
-    if (!repo || !parent || !groups.length) {
+    if (!repo || !parent || (!groups.length && !current.categories.showCatalog)) {
       dismiss();
       existing?.remove();
       return;

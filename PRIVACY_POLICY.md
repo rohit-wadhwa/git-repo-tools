@@ -1,6 +1,6 @@
 # GitRepoTools privacy policy
 
-**Candidate revision: 28 December 2026 (v1.1.0).** Applies to this source version; the published store build may differ.
+**Candidate revision: 28 December 2026 (v1.2.0).** Applies to this source version; the published store build may differ.
 
 GitRepoTools works on GitHub.com. It reads the current page's repository identifier and public/private metadata to render appropriate shortcuts. It does not collect usage analytics, send telemetry, use an extension-owned server, scrape repository files, or automatically make network requests to external providers.
 
@@ -15,7 +15,7 @@ Tool visibility settings are stored using Chrome's `storage.sync` API. Chrome ma
 
 ## External links
 
-Public repository shortcuts for DeepWiki, GitDiagram, Gitingest, VS Code Web, CodeSandbox, StackBlitz, Ona/Gitpod, GitHub1s and Repomix open external websites when clicked, with the public repository identifier in the URL. External destinations may receive the usual network information (IP address, browser information) and process that repository under their own terms. Links use `noopener noreferrer`; GitRepoTools does not send code, API keys or credentials. GitMCP copies a public endpoint URL; the extension does not connect to it. Users must decide whether to connect it to an AI client. A copied prompt does not submit anything to an AI service.
+The [bundled catalog](tool-catalog.js) includes public repository shortcuts for documentation, AI context, editors, insights, promotion and deployment setup. Links open external websites only when deliberately clicked, with the public repository identifier in the URL. Deployment setup includes a confirmation and may incur provider charges if the user later approves deployment. Searching the catalog happens locally; no personal queries are sent to providers. External destinations may receive the usual network information (IP address, browser information) and process that repository under their own terms. Links use `noopener noreferrer`; GitRepoTools does not send code, API keys or credentials. GitMCP copies a public endpoint URL; the extension does not connect to it. Users must decide whether to connect it to an AI client. A copied prompt does not submit anything to an AI service.
 
 Private repositories and unknown visibility do not expose external shortcuts. GitHub-native workflows and local copy commands remain available. Codespaces opens GitHub's creation page, which may require authentication and incur account usage or fees. The support link navigates only on click.
 
