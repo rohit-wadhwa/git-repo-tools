@@ -1,12 +1,12 @@
 # GitRepoTools privacy policy
 
-**Candidate revision: 28 December 2026 (v1.2.0).** Applies to this source version; the published store build may differ.
+**Candidate revision: 28 December 2026 (v1.3.0).** Applies to this source version; the published store build may differ.
 
 GitRepoTools works on GitHub.com. It reads the current page's repository identifier and public/private metadata to render appropriate shortcuts. It does not collect usage analytics, send telemetry, use an extension-owned server, scrape repository files, or automatically make network requests to external providers.
 
 ## Preferences
 
-Tool visibility settings are stored using Chrome's `storage.sync` API. Chrome may sync these preferences across signed-in browsers according to the user's Chrome settings. Repository identifiers, code, credentials and browsing history are not saved by the extension. Clipboard actions copy only the explicitly selected text on the user's device.
+Tool visibility settings and favorite tool names (not repository identifiers) are stored using Chrome's `storage.sync` API. Chrome may sync these preferences across signed-in browsers according to the user's Chrome settings. Repository identifiers, code, credentials and browsing history are not saved by the extension. Clipboard actions copy only the explicitly selected text on the user's device.
 
 ## Permissions
 

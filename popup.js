@@ -23,8 +23,8 @@
     });
   }
   document.getElementById('resetButton').addEventListener('click', () => {
-    if (!confirm('Reset all settings to defaults?')) return;
+    if (!confirm('Reset all settings and favorites to defaults?')) return;
     display(api.defaults);
-    save(api.defaults);
+    save({...api.defaults,toolFavorites:[]});
   });
 })();

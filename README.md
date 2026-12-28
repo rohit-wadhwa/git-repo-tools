@@ -7,7 +7,7 @@ Privacy-aware developer shortcuts on GitHub. Open documentation, diagrams, code 
 
 **Independent project by Rohit Wadhwa, India.** GitRepoTools is not affiliated with GitHub or any integrated service.
 
-> **Release status:** v1.2.0 is a candidate; the Chrome Web Store listing may still deliver an earlier version. Verify the store version before claiming source/store parity.
+> **Release status:** v1.3.0 is a candidate; the Chrome Web Store listing may still deliver an earlier version. Verify the store version before claiming source/store parity.
 
 ## Workflow
 
@@ -31,9 +31,15 @@ GitRepoTools checks GitHub page metadata against the current repository path. Pr
 2. Open `chrome://extensions` in a Chromium browser.
 3. Enable Developer mode and select **Load unpacked**, then choose the repository folder.
 4. Visit [this repository](https://github.com/rohit-wadhwa/git-repo-tools). Find the GitRepoTools toolbar beside the repository header (or the content header fallback).
-5. Open **IDE**, **Repo**, **AI context**, or search **All tools** by name, category or purpose. Press Escape to close a menu. The extension popup controls quick shortcuts and the full catalog. Private/unknown visibility keeps only 32 native/local actions; no third-party links. Deployment setup links never deploy automatically from GitRepoTools. Review repository trust, provider account, plan and costs before approving anything.
+5. Open **IDE**, **Repo**, **AI context**, or search **All tools** by name, category or purpose. Filter by category, save favorites (star a tool), use arrow keys to navigate results, and press Escape to close the launcher. The desktop/mobile launcher and settings popup follow GitHub light/dark colors and respect viewport bounds. Quick shortcut settings remain separate from the full catalog. Private/unknown visibility keeps only 32 native/local actions; no third-party links. Deployment setup links never deploy automatically from GitRepoTools. Review repository trust, provider account, plan and costs before approving anything.
 
 Chrome Web Store version: [GitRepoTools](https://chromewebstore.google.com/detail/gitrepotools/jlhmngpldhnhigcjbbnldinemegmcooa).
+
+## Candidate UI
+
+[Desktop launcher](docs/ui-preview/launcher-light.png) · [Narrow dark mode](docs/ui-preview/launcher-mobile-dark.png) · [Settings](docs/ui-preview/settings-light.png)
+
+Screenshots captured in a real Chromium UI test harness, not an installed store build.
 
 ## Compatibility and limits
 
@@ -53,6 +59,8 @@ npm test
 # Optional unpacked extension UI test: install Playwright Chromium
 npx playwright install chromium
 npm run test:browser
+# Real-browser UI harness (mocked browser extension storage)
+npm run test:ui
 ```
 
 See [catalog research and status](docs/tool-catalog.md) and [release evidence](docs/release-evidence.md) for version, permissions, test scope and known limitations. The candidate is not a published release or independent security audit.

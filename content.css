@@ -1,23 +1,115 @@
-.gitrepotools-host { list-style:none; min-width:0; }
-.gitrepotools-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:6px; color:var(--fgColor-default, #24292f); font: 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:4px 0; }
-.gitrepotools-brand { font-weight:650; letter-spacing:-.02em; }
-.gitrepotools-badge { color:var(--fgColor-muted,#59636e); border:1px solid var(--borderColor-default,#d0d7de); padding:1px 6px; border-radius:12px; font-size:11px; }
-.gitrepotools-btn, .gitrepotools-menu-item { font:inherit; cursor:pointer; color:var(--fgColor-default,#24292f); border-radius:6px; text-decoration:none; }
-.gitrepotools-btn { display:inline-flex; align-items:center; justify-content:center; min-height:30px; padding:3px 10px; background:var(--button-default-bgColor-rest,var(--color-btn-bg,#f6f8fa)); border:1px solid var(--borderColor-default,#d0d7de); font-weight:600; white-space:nowrap; }
-.gitrepotools-btn:hover, .gitrepotools-menu-item:hover { background:var(--bgColor-neutral-muted,#eaeef2); text-decoration:none; }
-.gitrepotools-btn:focus-visible, .gitrepotools-menu-item:focus-visible { outline:2px solid var(--fgColor-accent,#0969da); outline-offset:2px; }
+/* Scoped UI, inherits GitHub color tokens in both themes. */
+.gitrepotools-host {
+  --grt-fg:var(--fgColor-default,#24292f); --grt-muted:var(--fgColor-muted,#59636e);
+  --grt-bg:var(--overlay-bgColor,var(--bgColor-default,#fff)); --grt-subtle:var(--bgColor-muted,#f6f8fa);
+  --grt-edge:var(--borderColor-default,#d0d7de); --grt-accent:var(--fgColor-accent,#0969da);
+  --grt-accent-bg:var(--bgColor-accent-muted,#ddf4ff); --grt-success:var(--fgColor-success,#1a7f37);
+  --grt-warning:var(--fgColor-attention,#9a6700);
+  list-style:none; min-width:0; color:var(--grt-fg);
+}
+.gitrepotools-host *, .gitrepotools-host *::before,.gitrepotools-host *::after { box-sizing:border-box; }
+.gitrepotools-toolbar {
+  display:flex; align-items:center; flex-wrap:wrap; gap:6px;
+  font:12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:4px 0;
+}
+.gitrepotools-brand { font-weight:700; letter-spacing:-.025em; }
+.gitrepotools-badge { color:var(--grt-muted); border:1px solid var(--grt-edge); padding:1px 7px; border-radius:12px; font-size:11px; }
+.gitrepotools-btn,.gitrepotools-menu-item,.gitrepotools-close,.gitrepotools-star,.gitrepotools-filter-fav {
+  font:inherit; cursor:pointer; color:var(--grt-fg); border-radius:6px; text-decoration:none;
+}
+.gitrepotools-btn {
+  display:inline-flex; align-items:center; justify-content:center; min-height:32px; padding:4px 10px;
+  background:var(--button-default-bgColor-rest,var(--grt-subtle)); border:1px solid var(--grt-edge);
+  font-weight:600; white-space:nowrap;
+}
+.gitrepotools-btn:hover,.gitrepotools-menu-item:hover,.gitrepotools-star:hover,.gitrepotools-close:hover,.gitrepotools-filter-fav:hover {
+  background:var(--bgColor-neutral-muted,var(--grt-subtle)); text-decoration:none;
+}
+.gitrepotools-host :is(a,button,input,select):focus-visible { outline:2px solid var(--grt-accent); outline-offset:2px; }
 .gitrepotools-menu-wrap { position:relative; }
-.gitrepotools-menu { position:absolute; top:calc(100% + 4px); right:0; min-width:215px; max-width: min(320px, 90vw); z-index:1000; padding:4px; background:var(--overlay-bgColor,var(--bgColor-default,#fff)); border:1px solid var(--borderColor-default,#d0d7de); border-radius:8px; box-shadow:0 8px 24px #0002; }
-.gitrepotools-menu[hidden] { display:none; }
-.gitrepotools-menu-item { display:block; width:100%; box-sizing:border-box; text-align:left; background:none; border:0; padding:7px 9px; white-space:normal; }
-.gitrepotools-status { color:var(--fgColor-muted,#59636e); font-size:11px; }
-@media(max-width:600px) { .gitrepotools-toolbar { gap:4px; } .gitrepotools-menu { left:0; right:auto; min-width:180px; } }
+.gitrepotools-menu {
+  position:fixed; min-width:210px; max-width:min(340px,calc(100vw - 24px)); z-index:2147483645;
+  padding:5px; background:var(--grt-bg); border:1px solid var(--grt-edge);
+  border-radius:12px; box-shadow:0 12px 38px #0003;
+}
+.gitrepotools-menu[hidden] { display:none !important; }
+.gitrepotools-menu-item { display:block; width:100%; text-align:left; background:none; border:0; padding:9px 11px; white-space:normal; }
+.gitrepotools-status { color:var(--grt-muted); font-size:11px; }
+.gitrepotools-catalog-button { border-color:var(--grt-accent); color:var(--grt-accent); background:var(--grt-accent-bg); font-weight:700; }
+.gitrepotools-catalog-button:hover { border-color:var(--grt-accent); background:var(--grt-accent-bg); }
+.gitrepotools-catalog {
+  padding:0; width:min(500px,calc(100vw - 24px)); min-width:0; max-width:calc(100vw - 24px);
+  max-height:calc(100vh - 24px); display:flex; flex-direction:column; overflow:hidden; border-radius:16px;
+}
+.gitrepotools-catalog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:17px 18px 12px; }
+.gitrepotools-catalog-branding { display:flex; align-items:center; gap:11px; min-width:0; }
+.gitrepotools-emblem {
+  display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:12px;
+  background:var(--grt-accent-bg); color:var(--grt-accent); border:1px solid var(--grt-accent);
+  font-size:22px; font-weight:800; line-height:1;
+}
+.gitrepotools-identity { min-width:0; }
+.gitrepotools-catalog-kicker { display:block; font-size:10px; font-weight:800; letter-spacing:.10em; color:var(--grt-accent); line-height:1.4; }
+.gitrepotools-catalog-title { font-size:19px; line-height:1.25; margin:1px 0 3px; font-weight:700; letter-spacing:-.03em; color:var(--grt-fg); }
+.gitrepotools-repo-label { color:var(--grt-muted); font-size:11px; margin:0; overflow-wrap:anywhere; }
+.gitrepotools-close { border:1px solid transparent; background:transparent; color:var(--grt-muted); width:30px; height:30px; font-size:22px; line-height:1; }
+.gitrepotools-search-wrap { display:flex; align-items:center; gap:10px; margin:0 18px; padding:0 12px; min-height:42px; background:var(--grt-subtle); border:1px solid var(--grt-edge); border-radius:10px; }
+.gitrepotools-search-wrap:focus-within { border-color:var(--grt-accent); box-shadow:0 0 0 2px var(--grt-accent-bg); }
+.gitrepotools-search-icon { color:var(--grt-accent); font-size:24px; line-height:1; }
+.gitrepotools-search { width:100%; min-width:0; border:0; padding:10px 0; background:transparent; color:var(--grt-fg); font:inherit; font-size:13px; }
+.gitrepotools-host .gitrepotools-search:focus-visible { outline:0; }
+.gitrepotools-catalog-controls { display:flex; align-items:center; gap:8px; margin:12px 18px 8px; }
+.gitrepotools-category-filter {
+  min-width:0; flex:1; color:var(--grt-fg); background:var(--grt-bg); font:inherit;
+  border:1px solid var(--grt-edge); border-radius:7px; padding:7px 9px;
+}
+.gitrepotools-filter-fav { flex:0 0 auto; border:1px solid var(--grt-edge); background:var(--grt-bg); padding:7px 10px; font-weight:600; }
+.gitrepotools-filter-fav[aria-pressed=true] { color:var(--grt-warning); background:var(--grt-subtle); border-color:var(--grt-warning); }
+.gitrepotools-list-meta { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; padding:3px 18px 10px; border-bottom:1px solid var(--grt-edge); }
+.gitrepotools-catalog-count { color:var(--grt-muted); font-size:11px; font-weight:600; }
+.gitrepotools-privacy-pill { font-size:10px; color:var(--grt-success); border:1px solid var(--grt-edge); padding:2px 7px; border-radius:12px; }
+.gitrepotools-catalog-results { overflow:auto; min-height:0; max-height:min(400px,48vh); padding:0 10px 8px; overscroll-behavior:contain; }
+.gitrepotools-catalog-section { margin:0; padding:0; }
+.gitrepotools-group-label {
+  margin:0; padding:11px 8px 5px; background:var(--grt-bg); position:sticky; top:0; z-index:1;
+  font-size:10px; line-height:1.3; font-weight:800; text-transform:uppercase; letter-spacing:.065em; color:var(--grt-muted);
+}
+.gitrepotools-tool-row { display:flex; align-items:center; gap:3px; border-radius:9px; padding:1px 3px 1px 0; }
+.gitrepotools-tool-row:has(.gitrepotools-catalog-option:focus-visible) { background:var(--grt-accent-bg); }
+.gitrepotools-catalog-option {
+  display:flex; align-items:center; gap:10px; padding:9px 8px; min-width:0; flex:1; border-radius:9px;
+  font-weight:400; min-height:55px;
+}
+.gitrepotools-tool-icon {
+  flex:0 0 32px; width:32px; height:32px; display:grid; place-items:center; border-radius:8px;
+  color:var(--grt-accent); background:var(--grt-subtle); border:1px solid var(--grt-edge); font-size:16px;
+}
+.gitrepotools-tool-info { display:flex; flex-direction:column; flex:1; min-width:0; }
+.gitrepotools-tool-name { font-size:13px; font-weight:650; line-height:1.4; color:var(--grt-fg); overflow-wrap:anywhere; }
+.gitrepotools-description { font-weight:400; font-size:11px; color:var(--grt-muted); line-height:1.45; margin-top:2px; overflow-wrap:anywhere; }
+.gitrepotools-warning { display:block; color:var(--grt-warning); font-size:10px; margin-top:3px; }
+.gitrepotools-kind { font-size:9px; color:var(--grt-muted); font-weight:800; letter-spacing:.04em; flex:0 0 auto; }
+.gitrepotools-star { background:transparent; border:0; padding:5px; font-size:20px; width:31px; height:32px; flex:0 0 31px; color:var(--grt-muted); line-height:1; }
+.gitrepotools-star[aria-pressed=true] { color:var(--grt-warning); }
+.gitrepotools-empty { padding:24px 12px; text-align:center; color:var(--grt-muted); }
+.gitrepotools-empty strong { display:block; color:var(--grt-fg); font-size:13px; margin:6px; }
+.gitrepotools-empty p { margin:0; font-size:11px; }
+.gitrepotools-empty-icon { font-size:24px; color:var(--grt-accent); }
+.gitrepotools-catalog-footer { padding:9px 18px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 10px; border-top:1px solid var(--grt-edge); background:var(--grt-subtle); font-size:10px; color:var(--grt-muted); }
+@media(max-width:500px) {
+  .gitrepotools-toolbar{gap:4px}
+  .gitrepotools-catalog-header{padding:12px}
+  .gitrepotools-search-wrap{margin:0 12px}
+  .gitrepotools-catalog-controls{margin:8px 12px}
+  .gitrepotools-list-meta{padding:3px 12px 8px}
+  .gitrepotools-kind{display:none}
+  .gitrepotools-catalog-footer{padding:8px 12px}
+  .gitrepotools-catalog-results{max-height:min(340px,43vh)}
+}
+@media(prefers-reduced-motion:reduce){.gitrepotools-host *{scroll-behavior:auto!important;transition:none!important}}
 
-.gitrepotools-catalog { width:min(390px, 88vw); max-width:88vw; min-width:0; }
-.gitrepotools-catalog-button { border-color:var(--fgColor-accent,#0969da); }
-.gitrepotools-search { font:inherit; padding:8px; margin:4px; width:calc(100% - 8px); box-sizing:border-box; border-radius:6px; border:1px solid var(--borderColor-default,#d0d7de); color:var(--fgColor-default,#24292f); background:var(--bgColor-default,#fff); }
-.gitrepotools-catalog-count { padding:2px 8px 6px; color:var(--fgColor-muted,#59636e); }
-.gitrepotools-catalog-results { max-height:min(420px, 65vh); overflow:auto; }
-.gitrepotools-group-label { font-size:11px; font-weight:650; padding:6px 8px 2px; margin:0; color:var(--fgColor-muted,#59636e); }
-.gitrepotools-description { display:block; font-weight:400; font-size:11px; color:var(--fgColor-muted,#59636e); line-height:1.45; margin-top:2px; }
-.gitrepotools-catalog-option { font-weight:600; }
+.gitrepotools-btn svg{margin-left:5px;width:12px;height:12px}
+.gitrepotools-tool-icon svg{width:17px;height:17px}
+.gitrepotools-search-icon{display:grid;place-items:center}
+.gitrepotools-search-icon svg{width:18px;height:18px}
+.gitrepotools-empty-icon svg{width:24px;height:24px}

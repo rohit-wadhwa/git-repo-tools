@@ -3,113 +3,28 @@
 <head>
   <title>GitRepoTools Options</title>
   <style>
-    body {
-      width: 300px;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #24292e;
-      transition: opacity 0.2s ease;
-    }
-    .header {
-      margin-bottom: 16px;
-      border-bottom: 1px solid #e1e4e8;
-      padding-bottom: 8px;
-    }
-    .header h2 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 600;
-    }
-    .option-group {
-      margin-bottom: 16px;
-    }
-    .option-group h3 {
-      margin: 0 0 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .option {
-      display: flex;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .option label {
-      margin-left: 8px;
-      cursor: pointer;
-    }
-    .option input[type="checkbox"] {
-      cursor: pointer;
-    }
-    .footer {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid #e1e4e8;
-      font-size: 12px;
-      color: #6a737d;
-    }
-    .coffee-button {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      background-color: #FFDD00;
-      color: #000;
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-    .coffee-button:hover {
-      background-color: #FFD700;
-    }
-    .coffee-button img {
-      margin-right: 8px;
-      width: 20px;
-      height: 20px;
-    }
-    .reset-button {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 8px;
-      background-color: #f6f8fa;
-      color: #24292f;
-      border: 1px solid #d0d7de;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background-color 0.2s;
-      margin-top: 8px;
-    }
-    .reset-button:hover {
-      background-color: #f3f4f6;
-    }
-    .loading-spinner {
-      display: none;
-      width: 16px;
-      height: 16px;
-      border: 2px solid #f3f3f3;
-      border-top: 2px solid #0969da;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 0 auto;
-    }
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-  </style>
+  :root{color-scheme:light dark;--bg:#f6f8fa;--card:#fff;--fg:#24292f;--muted:#59636e;--edge:#d0d7de;--accent:#0969da;--accent-bg:#ddf4ff}
+  @media(prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--muted:#8c959f;--edge:#30363d;--accent:#58a6ff;--accent-bg:#172e4c}}
+  *{box-sizing:border-box}body{width:340px;margin:0;padding:14px;font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg)}
+  .header{display:flex;align-items:center;gap:10px;margin-bottom:14px}.brand{width:42px;height:42px;border-radius:12px;background:var(--accent-bg);color:var(--accent);display:grid;place-items:center;font-size:20px;font-weight:800;border:1px solid var(--accent)}
+  .header h2{margin:0;font-weight:750;font-size:19px;letter-spacing:-.04em}.header p{font-size:11px;color:var(--muted);margin:2px 0 0}
+  .option-group{background:var(--card);border:1px solid var(--edge);border-radius:12px;margin:10px 0;padding:11px 12px}
+  .option-group h3{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:750;color:var(--muted);margin:0 0 8px}
+  .option{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--edge);min-height:31px}.option:last-of-type{border-bottom:0}
+  .option label{flex:1;cursor:pointer;order:-1;font-weight:550}.option input{appearance:none;width:29px;height:17px;border-radius:14px;margin:0;background:var(--edge);position:relative;cursor:pointer;flex:0 0 auto}
+  .option input:before{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
+  .option input:checked{background:var(--accent)}.option input:checked:before{left:14px}
+  .option-group p,.footer{font-size:11px;color:var(--muted);margin:8px 0 0}.footer{padding:4px}
+  .reset-button,.coffee-button{display:inline-flex;border:1px solid var(--edge);border-radius:7px;padding:7px 10px;font:inherit;font-size:12px;font-weight:650;text-decoration:none;background:var(--bg);color:var(--fg);cursor:pointer;margin-top:7px}
+  .coffee-button{color:var(--accent);background:var(--accent-bg);border-color:var(--accent);margin:0}
+  .loading-spinner{display:none} :is(button,a,input):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
 </head>
 <body>
   <div class="loading-spinner" id="loadingSpinner"></div>
   
   <div class="header">
-    <h2>GitRepoTools Settings</h2>
+    <span class="brand" aria-hidden="true">G</span><div><h2>GitRepoTools</h2><p>1.3 · Customize your launcher</p></div>
   </div>
 
   <div class="option-group">

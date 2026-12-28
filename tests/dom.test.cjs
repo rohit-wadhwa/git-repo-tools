@@ -11,12 +11,12 @@ function setup(html,url) {
   const dom = new JSDOM(html,{url,runScripts:'outside-only',pretendToBeVisual:true});
   const {window:w}=dom;
   let current={}, listener, copied='';
-  w.chrome={storage:{sync:{get:(defaults,cb)=>cb({...defaults,...current}),set:(value,cb)=>{current=value;cb();listener?.({},'sync')}},onChanged:{addListener:cb=>listener=cb}},runtime:{}};
+  w.chrome={storage:{sync:{get:(defaults,cb)=>cb({...defaults,...current}),set:(value,cb)=>{current={...current,...value};cb();listener?.(Object.fromEntries(Object.entries(value).map(([k,v])=>[k,{newValue:v}])),'sync')}},onChanged:{addListener:cb=>listener=cb}},runtime:{}};
   Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async t=>{copied=t}}});
   w.eval(source('repo-tools.js'));
   w.eval(source('tool-catalog.js'));
   w.eval(source('content.js'));
-  return {dom,w,setSettings:s=>{current=s;listener({},'sync')},get copied(){return copied}};
+  return {dom,w,setSettings:s=>{current=s;listener({categories:{newValue:s.categories}},'sync')},get copied(){return copied}};
 }
 test('toolbar, destination, local copy, settings, SPA navigation and privacy', async()=>{
   const x=setup(fixture(),'https://github.com/owner/repo');
@@ -86,10 +86,29 @@ test('All tools works with search, counts, and fail-closed visibility',async()=>
  q.value='wiki';q.dispatchEvent(new w.Event('input'));
  assert(d.querySelector('.gitrepotools-catalog-results').textContent.includes('Google Code Wiki'));
  assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('Netlify setup'));
- q.value='zzzzz';q.dispatchEvent(new w.Event('input'));assert.match(d.querySelector('.gitrepotools-catalog-results').textContent,/No matches/);
+ q.value='zzzzz';q.dispatchEvent(new w.Event('input'));assert.match(d.querySelector('.gitrepotools-catalog-results').textContent,/No matching tools/);
  w.history.pushState({},'','/owner/private');d.querySelector('[name=octolytics-dimension-repository_nwo]').content='owner/private';d.querySelector('[name=octolytics-dimension-repository_public]').content='false';await tick();
  const b2=[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith('All tools'));assert.match(b2.textContent,/32/);b2.click();
  assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('GitPodcast'));
  assert(!d.querySelector('.gitrepotools-catalog-results').textContent.includes('Vercel setup'));
  } finally {x.dom.window.close()}
+});
+
+test('favorites, category filter, keyboard focus, and private gating',async()=>{
+ const x=setup(fixture(),'https://github.com/owner/repo');const {w}=x,d=w.document;
+ try{
+ await tick();[...d.querySelectorAll('button')].find(b=>b.textContent.startsWith('All tools')).click();
+ const q=d.querySelector('.gitrepotools-search'),cat=d.querySelector('.gitrepotools-category-filter');
+ q.value='Google Code Wiki';q.dispatchEvent(new w.Event('input'));
+ d.querySelector('[aria-label="Add favorite: Google Code Wiki"]').click();
+ assert(d.querySelector('[aria-label="Remove favorite: Google Code Wiki"]'));
+ q.value='';q.dispatchEvent(new w.Event('input'));
+ d.querySelector('.gitrepotools-filter-fav').click();
+ assert.equal(d.querySelectorAll('.gitrepotools-catalog-option').length,1);
+ q.focus();q.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+ assert.equal(d.activeElement.getAttribute('aria-label'),'Google Code Wiki');
+ d.querySelector('.gitrepotools-filter-fav').click();
+ cat.value='Deploy setup (review costs)';cat.dispatchEvent(new w.Event('change'));
+ assert.equal(d.querySelectorAll('.gitrepotools-catalog-option').length,4);
+ }finally{x.dom.window.close()}
 });

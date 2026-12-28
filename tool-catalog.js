@@ -104,7 +104,8 @@
       else {result.url=resolve(template,repo);result.warning=warning}
       entries.push(result);
     }
-    return entries;
+    const order=['Understand & document','AI context & MCP','Editors & coding','Insights & security','Share & release','Deploy setup (review costs)','GitHub repository','GitHub insights & security','GitHub editors','Local copy tools'];
+    return entries.sort((a,b)=>order.indexOf(a.category)-order.indexOf(b.category));
   }
   function search(entries,query) {
     const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
